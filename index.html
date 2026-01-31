@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valentine?</title>
+  <style>
+    :root{
+      --bg1:#fff1f6;
+      --bg2:#ffe4ee;
+      --card:#ffffffcc;
+      --text:#2b2b2b;
+      --pink:#ff4d7d;
+      --pink2:#ff7aa2;
+      --shadow: 0 18px 45px rgba(0,0,0,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background: radial-gradient(circle at 20% 15%, #fff 0, var(--bg1) 35%, var(--bg2) 100%);
+      overflow:hidden;
+    }
+    .hearts{
+      position:fixed; inset:0; pointer-events:none; opacity:.45;
+      background:
+        radial-gradient(circle at 10% 20%, rgba(255,77,125,.22) 0 18px, transparent 19px),
+        radial-gradient(circle at 85% 25%, rgba(255,122,162,.22) 0 16px, transparent 17px),
+        radial-gradient(circle at 30% 80%, rgba(255,77,125,.18) 0 14px, transparent 15px),
+        radial-gradient(circle at 75% 78%, rgba(255,122,162,.18) 0 20px, transparent 21px);
+      filter: blur(.2px);
+    }
+
+    .card{
+      width:min(520px, 92vw);
+      padding:28px 22px 24px;
+      border-radius:22px;
+      background:var(--card);
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,.7);
+      backdrop-filter: blur(10px);
+      text-align:center;
+      position:relative;
+    }
+    h1{
+      margin: 10px 0 18px;
+      font-size: clamp(22px, 3.6vw, 30px);
+      letter-spacing:.2px;
+    }
+
+    .bear-wrap{
+      width: 210px;
+      margin: 0 auto 14px;
+      position:relative;
+    }
+    .bear{
+      width: 210px; height: 210px;
+      border-radius: 40px;
+      display:grid;
+      place-items:center;
+      margin:0 auto;
+      position:relative;
+      filter: drop-shadow(0 14px 18px rgba(0,0,0,.10));
+      animation: float 2.8s ease-in-out infinite;
+    }
+    @keyframes float{
+      0%,100%{ transform: translateY(0)}
+      50%{ transform: translateY(-6px)}
+    }
+    .emoji{
+      font-size: 150px;
+      line-height:1;
+    }
+    .heart{
+      position:absolute;
+      right: -6px;
+      bottom: 10px;
+      font-size: 54px;
+      transform: rotate(10deg);
+      animation: pop 1.6s ease-in-out infinite;
+    }
+    @keyframes pop{
+      0%,100%{ transform: scale(1) rotate(10deg)}
+      50%{ transform: scale(1.08) rotate(10deg)}
+    }
+
+    .buttons{
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      margin-top: 16px;
+      flex-wrap:wrap;
+    }
+    button{
+      border:0;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor:pointer;
+      box-shadow: 0 12px 24px rgba(0,0,0,.10);
+      transition: transform .12s ease, box-shadow .12s ease;
+      user-select:none;
+      touch-action: manipulation;
+    }
+    button:active{ transform: translateY(1px) scale(.99); }
+    .yes{
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      color:white;
+    }
+    .no{
+      background: #ffffff;
+      color:#555;
+      border:1px solid rgba(0,0,0,.06);
+    }
+
+    /* Popup */
+    .modal-backdrop{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.25);
+      display:none;
+      place-items:center;
+      padding:18px;
+    }
+    .modal{
+      width:min(460px, 92vw);
+      border-radius:20px;
+      background:white;
+      box-shadow: var(--shadow);
+      padding:22px 18px;
+      text-align:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .yay{
+      font-size: 26px;
+      font-weight: 900;
+      margin: 6px 0 10px;
+      color: var(--pink);
+      letter-spacing:.3px;
+    }
+    .small{
+      opacity:.7;
+      margin: 0 0 14px;
+      font-size: 14px;
+    }
+    .close{
+      position:absolute;
+      right: 10px; top: 10px;
+      width: 36px; height: 36px;
+      border-radius: 999px;
+      background:#f6f6f6;
+      box-shadow:none;
+      font-weight:900;
+    }
+
+    .confetti{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      opacity:.9;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,77,125,.65) 0 4px, transparent 5px),
+        radial-gradient(circle at 35% 40%, rgba(255,198,0,.65) 0 4px, transparent 5px),
+        radial-gradient(circle at 60% 30%, rgba(0,200,255,.55) 0 4px, transparent 5px),
+        radial-gradient(circle at 80% 55%, rgba(130,255,120,.55) 0 4px, transparent 5px),
+        radial-gradient(circle at 25% 70%, rgba(180,120,255,.55) 0 4px, transparent 5px),
+        radial-gradient(circle at 70% 80%, rgba(255,122,162,.65) 0 4px, transparent 5px);
+      animation: sparkle 1.2s ease-in-out infinite;
+    }
+    @keyframes sparkle{
+      0%,100%{ transform: translateY(0); filter: blur(0px); }
+      50%{ transform: translateY(-2px); filter: blur(.2px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true"></div>
+
+  <main class="card" id="page1">
+    <div class="bear-wrap">
+      <div class="bear" aria-hidden="true">
+        <div class="emoji">🧸</div>
+        <div class="heart">❤️</div>
+      </div>
+    </div>
+
+    <h1>eren will you be my valentine?</h1>
+
+    <div class="buttons">
+      <button class="yes" id="yesBtn">Yes</button>
+      <button class="no" id="noBtn">No</button>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-label="Yay!">
+    <div class="modal">
+      <div class="confetti" aria-hidden="true"></div>
+      <button class="close" id="closeBtn" aria-label="Close">✕</button>
+
+      <div style="font-size:120px; line-height:1; margin-top:8px;">🧸</div>
+      <div class="yay">yaay</div>
+      <p class="small">he/she is so happy 🥹❤️</p>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const closeBtn = document.getElementById('closeBtn');
+
+    // "No" soll verschwinden / ausweichen sobald man versucht zu klicken / hover / touch
+    function dodgeNo(){
+      // Button "verschwindet" + springt an eine andere Position
+      const card = document.querySelector('.card');
+      const rect = card.getBoundingClientRect();
+
+      const maxX = rect.width - noBtn.offsetWidth - 20;
+      const maxY = 140; // bleibt im unteren Bereich
+      const x = Math.max(10, Math.floor(Math.random() * maxX));
+      const y = Math.max(10, Math.floor(Math.random() * maxY));
+
+      noBtn.style.position = 'relative';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top  = y + 'px';
+      noBtn.style.opacity = 0; // "verschwindet"
+      setTimeout(() => { noBtn.style.opacity = 1; }, 180); // taucht woanders wieder auf
+    }
+
+    // Desktop
+    noBtn.addEventListener('mouseenter', dodgeNo);
+    noBtn.addEventListener('mousedown', (e) => { e.preventDefault(); dodgeNo(); });
+
+    // Mobile
+    noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); dodgeNo(); }, {passive:false});
+
+    // Yes => Popup
+    yesBtn.addEventListener('click', () => {
+      modalBackdrop.style.display = 'grid';
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modalBackdrop.style.display = 'none';
+    });
+
+    modalBackdrop.addEventListener('click', (e) => {
+      if(e.target === modalBackdrop) modalBackdrop.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
